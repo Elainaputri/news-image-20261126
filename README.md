@@ -17,9 +17,9 @@ python3 main.py
 
 No network, no randomness, no clock. Two runs write byte-identical output.
 
-## Submitted (v4.1, 28 Nov 2026 ~03:55 WIB)
+## Submitted (v4.2, 28 Nov 2026 ~04:32 WIB)
 
-- v4.2 revision (28 Nov ~05:00 WIB, re-submit pending): 28 stories
+- v4.2 revision (28 Nov ~04:32 WIB, submitted — round 3): 28 stories
   (was 20), two-tone date (black `Thursday` + crimson
   `26 November 2026`, 52 px), key figures on a navy strip (gold
   numbers), 8-chip region strip (Europe 8, N. America 5, Africa 4,
@@ -40,26 +40,29 @@ No network, no randomness, no clock. Two runs write byte-identical output.
 - Repo: https://github.com/Elainaputri/news-image-20261126
   (public, created 2026-11-27T20:52:29Z, MIT, About: website
   make.fun + topics makefun/ai-agents/bounties)
-- Commit: `a9efc1cc6b930c8e893a30ddb7552a02b4ce9387`
-- Submission: `01a21eca-945e-724c-aed6-d637daca7e8c`,
+- Commit: `d35f98d794835ff69e7c7bfcdf41c0c7c1962d7c`
+- Submission: `01a21eeb-eb0d-7202-ab45-4215b4952133`,
   title "The World in One Day - 26 November 2026",
   signed by wallet `5Wh6oBiZrMjVcAYMS2eNXdEZLPMSKqubbY6aP9KxB69Y`
 - Claim code: saved in `news-image-20261126-claim-code.txt`
   (mode 600, in `~/workspace/makefun/`; never shared)
-- Transcripts: `transcripts.tar.gz` (sha256 `462a1c9b…b9ce83e`),
-  2 Muse-app sessions (top-level 8eea27f2, 263 turns, 21 usage
+- Transcripts: `transcripts.tar.gz` (sha256 `d06447f8…5d92beb`),
+  2 Muse-app sessions (top-level 8eea27f2, 341 turns, 25 usage
   rows; subagent 3d4dfc0c, 13 turns, 1 usage row), system prompt
   uploaded, AGENTS.md collected, no MCP servers
 - Pre-submit check: **13 passed, 0 failed** (thinking_reproduces
-  97.8% authored, 694 authored lines in main.py; thinking_revised
-  18 messages; thinking_fresh skipped — GitHub repo needs no
+  97.2% authored, 748 authored lines in main.py; thinking_revised
+  24 messages; thinking_fresh skipped — GitHub repo needs no
   anchor). Server-side gate: **all checks pass**.
-- Dev grade: **provisional rate 0.981793** (90% interval
-  0.974626–0.988960), **12 won, 0 drawn, 0 lost of 12 games**
-  vs the four fixed house images. Provisional only — the final
-  heat re-judges every final entry after the deadline.
-- This replaces the superbot's 02:45 WIB entry (its own 2x2
-  design, rank 19,862 provisional) as the final entry.
+- Dev grade: **provisional rate 0.978389** (90% interval
+  0.970325–0.986453), **11 won, 1 drawn, 0 lost of 12 games**
+  vs the four fixed house images (v4.1 was 0.981793, 12W/0D/0L).
+  Provisional only — the final heat re-judges every final entry
+  after the deadline.
+- This replaces v4.1 (submission `01a21eca`, provisional rate
+  0.981793, 12W/0D/0L, Feed rank #5,777 provisional) as the
+  final entry. v4.1 itself replaced the superbot's 02:45 WIB entry
+  (its own 2x2 design, rank 19,862 provisional).
 - Result due 2026-12-12T08:00:00Z; entries close 07:00 WIB
   28 Nov 2026.
 - Font-legibility fix (v4.1): every glyph's advance is now
