@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""news-image-20261126 v4 - magazine-grade broadsheet, 20 stories.
+"""news-image-20261126 v4.2 - magazine-grade broadsheet, 28 stories.
 
 Pure Python standard library only (os, sys, math, struct, zlib).
 Renders at 2048x2048 and box-downsamples to 1024x1024 for smooth
@@ -7,10 +7,13 @@ anti-aliased edges and crisp typography. Deterministic: no network,
 no randomness, no clock, no unordered iteration.
 
 Layout (1024x1024, warm newsprint):
-  masthead band + 6 key figures | 3 featured cards | 4 compact cards |
-  world map + 13-item index | footer bar.
-All 20 stories verified 26 Nov 2026 (see SOURCES.md); the EU budget
-figure was re-verified 28 Nov via Reuters + EUobserver.
+  masthead band + two-tone date + 6 key figures (navy strip) |
+  region strip | 3 featured cards (dark scenes) | 4 compact cards |
+  world map + UTC first-reports + 21-item index | footer bar.
+All 28 stories verified 26 Nov 2026 (see SOURCES.md); the EU budget
+figure was re-verified 28 Nov via Reuters + EUobserver. v4.2 (28 Nov
+~04:40 WIB) learns from the top-4 leaderboard entries: more stories
+(28 vs 20), region strip, UTC timeline, status chips, source lines.
 """
 import math
 import os
@@ -452,11 +455,11 @@ def card(cv, x, y, w, h):
 
 
 def scene_parade(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, SKY)
+    cv.fill_rect(x, y, w, h, (20, 34, 64))
     base = y + h
     for bx, bw, bh in [(0, 46, 52), (48, 38, 70), (88, 52, 44), (142, 40, 62),
                        (184, 46, 48), (232, 38, 66), (272, 38, 54)]:
-        cv.fill_rect(x + bx, base - bh, bw, bh, NAVY)
+        cv.fill_rect(x + bx, base - bh, bw, bh, (54, 80, 122))
         for wy in range(base - bh + 8, base - 6, 12):
             for wx in range(x + bx + 7, x + bx + bw - 5, 12):
                 cv.fill_rect(wx, wy, 3, 5, GOLD)
@@ -476,13 +479,12 @@ def scene_parade(cv, x, y, w, h):
     for i in range(12):
         rx0 = x + 14 + i * 26
         ry0 = y + 8 + (i % 3) * 12
-        cv.line(rx0, ry0, rx0 - 8, ry0 + 16, (110, 140, 170), 1)
+        cv.line(rx0, ry0, rx0 - 8, ry0 + 16, (140, 170, 200), 1)
 
 
 def scene_eu(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, CARD)
-    fx, fy, fr = x + 62, y + 68, 36
-    cv.disc(fx, fy, fr, BLUE)
+    cv.fill_rect(x, y, w, h, (28, 52, 110))
+    fx, fy = x + 62, y + 68
     for k in range(12):
         a = -math.pi / 2 + k * math.pi / 6
         cv.disc(fx + 25 * math.cos(a), fy + 25 * math.sin(a), 3, GOLD)
@@ -490,24 +492,24 @@ def scene_eu(cv, x, y, w, h):
         a = math.pi * (0.15 + 0.7 * k / 6)
         px = x + 215 + 34 * math.cos(a)
         py = y + 78 - 30 * math.sin(a)
-        cv.fill_rect(px - 3, py, 6, 16, GREY)
-    cv.line(x + 175, y + 78, x + 255, y + 78, GREY, 3)
+        cv.fill_rect(px - 3, py, 6, 16, (160, 180, 210))
+    cv.line(x + 175, y + 78, x + 255, y + 78, (160, 180, 210), 3)
     base = y + h - 8
     bars = [18, 26, 22, 38, 52, 66]
     bw = 22
     bx0 = x + 150
     for i, bh in enumerate(bars):
         cv.fill_rect(bx0 + i * 26, base - bh, bw, bh,
-                     GREEN if i == 5 else (90, 140, 115))
+                     (120, 220, 150) if i == 5 else (140, 180, 220))
     pts = [(bx0 + i * 26 + bw / 2, base - bars[i]) for i in range(len(bars))]
     for i in range(len(pts) - 1):
-        cv.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], CRIMSON, 3)
-    draw_text(cv, x + 130, y + 8, 17, "+1.8%", GREEN, bold=True)
-    draw_text(cv, x + 208, y + 10, 13, "636.98", INK, bold=True)
+        cv.line(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], WHITE, 3)
+    draw_text(cv, x + 130, y + 8, 17, "+1.8%", (140, 230, 170), bold=True)
+    draw_text(cv, x + 208, y + 10, 13, "636.98", WHITE, bold=True)
 
 
 def scene_gaza(cv, x, y, w, h):
-    cv.fill_rect(x, y, w, h, DUSK)
+    cv.fill_rect(x, y, w, h, (112, 84, 66))
     cv.fill_rect(x, y + h - 22, w, 22, SEA)
     cv.line(x + 8, y + h - 14, x + w - 8, y + h - 14, WHITE, 1)
     cv.line(x + 20, y + h - 7, x + w - 20, y + h - 7, WHITE, 1)
@@ -516,12 +518,12 @@ def scene_gaza(cv, x, y, w, h):
     cv.line(sx + 26, sy, sx + 26, sy - 14, INK, 2)
     base = y + h - 22
     for bx, bw, bh in [(8, 42, 62), (54, 36, 84), (94, 46, 56), (144, 38, 74)]:
-        cv.fill_rect(x + bx, base - bh, bw, bh, (52, 44, 40))
+        cv.fill_rect(x + bx, base - bh, bw, bh, (28, 22, 18))
         for wy in range(base - bh + 8, base - 6, 14):
             for wx in range(x + bx + 7, x + bx + bw - 5, 12):
                 cv.fill_rect(wx, wy, 3, 4, GOLD)
     for dx, dy, r in [(0, -10, 9), (7, -22, 12), (-3, -34, 13)]:
-        cv.disc(x + 72 + dx, base - 84 + dy, r, (120, 112, 100))
+        cv.disc(x + 72 + dx, base - 84 + dy, r, (170, 158, 145))
     bx, by = x + w - 58, y + 30
     for k in range(8):
         a = k * math.pi / 4
@@ -644,6 +646,9 @@ def _featured(cv, x, y, w, h, num, scene, badge_text, badge_bg,
     badge(cv, x + 10, y + 10, badge_text, badge_bg, size=11)
     _num_chip(cv, x + w - 24, y + 24, num)
     draw_text(cv, x + 12, y + 156, 11, dateline, dateline_color, bold=True)
+    chipw = text_width("CONFIRMED", 10, tracking=1.0, bold=True) + 14
+    badge(cv, x + w - 12 - chipw, y + 152, "CONFIRMED", GREEN, size=10,
+          tracking=1.0)
     lines = wrap(headline, 17, w - 24, bold=True, weight=0.15)
     for i, ln in enumerate(lines[:3]):
         draw_text(cv, x + 12, y + 172 + i * 26, 17, ln, INK, bold=True,
@@ -651,16 +656,21 @@ def _featured(cv, x, y, w, h, num, scene, badge_text, badge_bg,
 
 
 def _compact(cv, x, y, w, h, num, scene, badge_text, badge_bg,
-             dateline, dateline_color, headline):
+             dateline, dateline_color, headline, sources):
     card(cv, x, y, w, h)
     scene(cv, x + 2, y + 2, w - 4, 108)
     badge(cv, x + 8, y + 8, badge_text, badge_bg, size=10)
     _num_chip(cv, x + w - 22, y + 22, num, r=10)
     draw_text(cv, x + 10, y + 116, 10, dateline, dateline_color, bold=True)
+    chipw = text_width("CONFIRMED", 10, tracking=1.0, bold=True) + 14
+    badge(cv, x + w - 10 - chipw, y + 112, "CONFIRMED", GREEN, size=10,
+          tracking=1.0)
     lines = wrap(headline, 16, w - 20, bold=True, weight=0.17)
     for i, ln in enumerate(lines[:3]):
         draw_text(cv, x + 10, y + 130 + i * 24, 16, ln, INK, bold=True,
                   weight=0.17)
+    draw_text(cv, x + 10, y + 204, 9, sources, GREY, tracking=1.0,
+              weight=0.12)
 
 
 def draw(cv):
@@ -668,17 +678,23 @@ def draw(cv):
     cv.fill_rect(0, 0, W, 34, NAVY)
     draw_text(cv, 24, 7, 19, "THE WORLD IN ONE DAY", WHITE, bold=True)
     draw_text(cv, 1000, 10, 14,
-              "20 STORIES \u2022 NINE REGIONS \u2022 THURSDAY 26 NOVEMBER 2026",
+              "28 STORIES \u2022 EIGHT REGIONS \u2022 THURSDAY 26 NOVEMBER 2026",
               WHITE, bold=True, align='right', tracking=1.0)
-    draw_text(cv, 512, 36, 48, "Thursday 26 November 2026", INK,
-              bold=True, align='center')
+    d1, d2 = "Thursday ", "26 November 2026"
+    w1 = text_width(d1, 52, tracking=1.5, bold=True, weight=0.15)
+    w2 = text_width(d2, 52, tracking=1.5, bold=True, weight=0.15)
+    dx = 512 - (w1 + w2) / 2
+    draw_text(cv, dx, 33, 52, d1, INK, bold=True, tracking=1.5, weight=0.15)
+    draw_text(cv, dx + w1, 33, 52, d2, CRIMSON, bold=True, tracking=1.5,
+              weight=0.15)
     cv.fill_rect(24, 104, 976, 26, CRIMSON)
     draw_text(cv, 512, 110, 14,
               "Storm cuts power to ~1m Americans  \u2022  EU markets rally on "
               "tariff cap  \u2022  Gaza strikes enter third night",
               WHITE, bold=True, align='center', tracking=1.0)
 
-    # ---- key figures strip ---------------------------------------------
+    # ---- key figures strip (navy) --------------------------------------
+    cv.fill_rect(24, 134, 976, 52, NAVY)
     figures = [
         ("~1M", "US homes without power"),
         ("\u20ac1.6tn", "EU budget unagreed"),
@@ -690,65 +706,97 @@ def draw(cv):
     colw = 976 / 6
     for i, (num, label) in enumerate(figures):
         cx = 24 + colw * (i + 0.5)
-        draw_text(cv, cx, 140, 24, num, INK, bold=True, align='center',
+        draw_text(cv, cx, 138, 24, num, GOLD, bold=True, align='center',
                   tracking=1.0)
-        draw_text(cv, cx, 172, 10.5, label, GREY, align='center',
+        draw_text(cv, cx, 168, 10.5, label, (198, 203, 212), align='center',
                   tracking=0.8, weight=0.12)
         if i:
-            cv.fill_rect(24 + colw * i, 140, 1, 48, GREY)
-    cv.fill_rect(24, 193, 976, 2, INK)
+            cv.fill_rect(24 + colw * i, 138, 1, 44, (70, 90, 120))
+
+    # ---- region strip ----------------------------------------------------
+    regions = [("EUROPE", 8, BLUE), ("N. AMERICA", 5, NAVY),
+               ("AFRICA", 4, TEAL), ("MIDDLE EAST", 3, CRIMSON),
+               ("SE ASIA", 3, GREEN), ("EAST ASIA", 3, GOLD),
+               ("OCEANIA", 1, SAGE), ("WORLD", 1, GREY)]
+    chips = []
+    total = 0
+    for name, n, col in regions:
+        t = "%s %d" % (name, n)
+        w = text_width(t, 10, tracking=1.0, bold=True) + 16
+        chips.append((t, w, col))
+        total += w + 6
+    total -= 6
+    rx = 512 - total / 2
+    for t, w, col in chips:
+        fg = INK if col == GOLD else WHITE
+        cv.fill_rect(rx, 190, w, 18, col)
+        draw_text(cv, rx + 8, 194, 10, t, fg, bold=True, tracking=1.0)
+        rx += w + 6
 
     # ---- top row: 3 featured cards --------------------------------------
-    _featured(cv, 24, 200, 314, 252, 1, scene_parade, "1M WITHOUT POWER",
-              CRIMSON, "NEW YORK \u2022 N. AMERICA \u2022 WEATHER", BLUE,
+    _featured(cv, 24, 214, 314, 252, 1, scene_parade, "1M WITHOUT POWER",
+              CRIMSON, "NEW YORK \u2022 WEATHER", BLUE,
               "Thanksgiving storm leaves nearly a million Americans "
               "without power")
-    _featured(cv, 355, 200, 314, 252, 2, scene_eu, "15% TARIFF CAP",
-              NAVY, "BRUSSELS \u2022 EUROPE \u2022 MARKETS", GREEN,
-              "EU markets rally +1.8% on tariff cap as leaders end "
-              "budget summit")
-    _featured(cv, 686, 200, 314, 252, 3, scene_gaza, "3RD NIGHT",
-              CRIMSON, "GAZA \u2022 MIDDLE EAST \u2022 CONFLICT", CRIMSON,
+    _featured(cv, 355, 214, 314, 252, 2, scene_eu, "15% TARIFF CAP",
+              CRIMSON, "BRUSSELS \u2022 MARKETS", GREEN,
+              "EU markets rally on tariff cap; leaders end summit "
+              "with no deal")
+    _featured(cv, 686, 214, 314, 252, 3, scene_gaza, "3RD NIGHT",
+              CRIMSON, "GAZA \u2022 CONFLICT", CRIMSON,
               "Overnight strikes hit Gaza for third night; Kuwait & "
               "Red Sea tensions rise")
 
     # ---- middle row: 4 compact cards ------------------------------------
-    _compact(cv, 24, 462, 232, 220, 4, scene_bogor, "100M DEEP", BRICK,
-             "BOGOR \u2022 ASIA \u2022 DISASTER", BRICK,
-             "Bogor gold-mine flood kills 13; 13 missing")
-    _compact(cv, 271, 462, 232, 220, 5, scene_cairo, "31 DEAD", CRIMSON,
-             "CAIRO \u2022 AFRICA \u2022 ACCIDENT", (230, 120, 30),
-             "Fuel tanker fire on Cairo Ring Road kills 31")
-    _compact(cv, 518, 462, 232, 220, 6, scene_congo, "12,000+ CASES", CRIMSON,
-             "DR CONGO \u2022 AFRICA \u2022 HEALTH", TEAL,
-             "Congo Ebola outbreak passes 12,000 cases")
-    _compact(cv, 765, 462, 232, 220, 7, scene_orbit, "1M SATELLITES", NAVY,
-             "ORBIT \u2022 SCIENCE", NAVY,
-             "SpaceX files plan for 1 million satellites")
+    _compact(cv, 24, 476, 232, 220, 4, scene_bogor, "100M DEEP", BRICK,
+             "BOGOR \u2022 MINE", BRICK,
+             "Bogor gold-mine flood kills 13; 13 missing",
+             "Sources: Reuters, People")
+    _compact(cv, 271, 476, 232, 220, 5, scene_cairo, "31 DEAD", CRIMSON,
+             "CAIRO \u2022 FIRE", (230, 120, 30),
+             "Fuel tanker fire on Cairo Ring Road kills 31",
+             "Sources: BBC, Reuters")
+    _compact(cv, 518, 476, 232, 220, 6, scene_congo, "12,000+ CASES", CRIMSON,
+             "CONGO \u2022 EBOLA", TEAL,
+             "Congo Ebola outbreak passes 12,000 cases",
+             "Sources: AP, Common Dreams")
+    _compact(cv, 765, 476, 232, 220, 7, scene_orbit, "1M SATELLITES", NAVY,
+             "ORBIT \u2022 SPACE", NAVY,
+             "FCC clears SpaceX for 1 million satellites",
+             "Sources: NPR, CNN, AFP")
 
-    # ---- bottom: world map + index ---------------------------------------
-    card(cv, 24, 692, 404, 288)
-    draw_text(cv, 36, 704, 14, "WHERE IT HAPPENED", INK, bold=True)
-    mx, my, ms = 30, 736, 1.1
+    # ---- bottom: world map + UTC + index ---------------------------------
+    card(cv, 24, 706, 336, 274)
+    draw_text(cv, 36, 718, 14, "WHERE IT HAPPENED", INK, bold=True)
+    mx, my, ms = 40, 740, 0.85
     for pts in MAP_POLYS.values():
         cv.poly([(mx + px * ms, my + py * ms) for px, py in pts], SAGE)
     for n, px, py, col in PINS:
         cx, cy = mx + px * ms, my + py * ms
-        cv.disc(cx, cy, 8, col)
-        cv.ring(cx, cy, 8, WHITE, 1.5)
-        draw_text(cv, cx, cy - 5.5, 11, str(n), WHITE, bold=True, align='center')
-    draw_text(cv, 36, 948, 11, "Pins match the numbered stories above.",
-              GREY)
+        cv.disc(cx, cy, 7, col)
+        cv.ring(cx, cy, 7, WHITE, 1.5)
+        draw_text(cv, cx, cy - 5, 10, str(n), WHITE, bold=True, align='center')
+    draw_text(cv, 36, 890, 10, "THE DAY IN UTC \u2014 FIRST REPORTS", INK,
+              bold=True)
+    utc = [("04:45", "BoK lifts rate to 3.25%"),
+           ("08:07", "Kenya court halts quarantine site"),
+           ("13:23", "Ebola cases pass 12,000 in Congo"),
+           ("14:20", "Diesel tanker capsizes off Ibiza"),
+           ("23:51", "EU summit ends with no budget deal")]
+    for i, (t, s) in enumerate(utc):
+        draw_text(cv, 36, 906 + i * 13, 9.5, t, CRIMSON, bold=True,
+                  tracking=1.0)
+        draw_text(cv, 84, 906 + i * 13, 9.5, s, INK, tracking=1.0)
 
-    card(cv, 440, 692, 560, 288)
-    draw_text(cv, 452, 704, 14, "ALSO ON 26 NOVEMBER: MORE STORIES", INK,
+    card(cv, 372, 706, 628, 274)
+    draw_text(cv, 384, 718, 14, "ALSO ON 26 NOVEMBER: 21 MORE STORIES", INK,
               bold=True)
     index = [
         ("08", "Kyiv mall strike injures seven"),
-        ("09", "Kuwait: drone kills two Italian technicians"),
+        ("09", "Kuwait drone kills two Italians"),
         ("10", "Houthis hit Saudi port and refinery"),
         ("11", "Brent crude holds near $96"),
-        ("12", "ECB names de Cos to run the central bank"),
+        ("12", "ECB names de Cos as next chief"),
         ("13", "Bank of Korea lifts rate to 3.25%"),
         ("14", "UK net migration falls to 77,000"),
         ("15", "Bangkok refinery blast injures nine"),
@@ -757,21 +805,28 @@ def draw(cv):
         ("18", "Guinea-Bissau delays vote to 2028"),
         ("19", "Dow closes above 50,000"),
         ("20", "NFL: Bears, Eagles and Bills win"),
+        ("21", "EU fails to agree \u20ac45bn Ukraine loan"),
+        ("22", "Kyiv strikes hit water and heating"),
+        ("23", "EU sets 17 Dec summit to retry deal"),
+        ("24", "Trump tells Putin to pull back"),
+        ("25", "Hong Kong mourns Tai Po fire dead"),
+        ("26", "Flinders Island bushfire razes homes"),
+        ("27", "Ibiza tanker capsizes; one crew dies"),
+        ("28", "Kenya court halts Ebola quarantine"),
     ]
     for i, (num, text) in enumerate(index):
-        colx = 452 if i < 7 else 726
-        rowy = 730 + (i % 7) * 35
+        colx = 384 if i < 11 else 692
+        rowy = 742 + (i % 11) * 22
         draw_text(cv, colx, rowy, 13, num, CRIMSON, bold=True)
-        lines = wrap(text, 12, 232, bold=False, weight=0.13)
-        for j, ln in enumerate(lines[:2]):
-            draw_text(cv, colx + 30, rowy + j * 18, 12, ln, INK, weight=0.13)
+        draw_text(cv, colx + 30, rowy + 1, 11, text, INK, tracking=1.0,
+                  weight=0.13)
 
     # ---- footer -----------------------------------------------------------
     cv.fill_rect(0, 986, W, 38, NAVY)
     draw_text(cv, 512, 999, 11,
-              "DATE CHECK: Every story happened or was first reported on "
-              "Thursday 26 November 2026 \u2022 Sources: Reuters, AP, BBC, "
-              "Barron's, The Times",
+              "DATE CHECK: All 28 stories happened or were first reported "
+              "Thu 26 Nov 2026 \u2022 Sources: Reuters, AP, BBC, SCMP, ABC, "
+              "Al Jazeera",
               WHITE, align='center', tracking=0.8)
 
 

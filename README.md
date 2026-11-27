@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/news-image-20261126/Elainaputri/news-image-20261126/reward.svg)](https://make.fun/bounty/news-image-20261126)
 
 A standalone Python 3 program (standard library only) that draws a
-1024x1024 magazine-grade broadsheet front page with **20 verified
+1024x1024 magazine-grade broadsheet front page with **28 verified
 stories** and writes it to `$MAKEFUN_OUTPUT_DIR/entry.png`
 (default `/output/entry.png`).
 
@@ -17,19 +17,51 @@ python3 main.py
 
 No network, no randomness, no clock. Two runs write byte-identical output.
 
-## Verified (v4.1 font fix, 28 Nov 2026 ~03:32 WIB, Card 2 patch ~03:40 WIB)
+## Submitted (v4.1, 28 Nov 2026 ~03:55 WIB)
 
-- `1024 x 1024` PNG, 89,358 bytes (limit 1 MiB)
-- Two runs: identical sha256
-  `75939182f1c38f82fd8da2732dea8dcd5a1c40ea0552823d1e60bbfb2896ee66`
-- Default `/output/entry.png` run produces the same hash
-- Runtime ~2 s, `python3 -m py_compile main.py` clean
-- 300x300 downscale checked visually: masthead, key figures, card
-  headlines and map/index structure stay readable; zero text overlap
-- Card 2 patch: `+1.8%` and `636.98` shifted 20 px left (were
-  overlapping badge 2 by 9.2 px); now 17.6 px between the labels
-  and 10.8 px clear to badge 2, verified numerically and with a
-  zoomed crop of the card's top-right corner.
+- v4.2 revision (28 Nov ~05:00 WIB, re-submit pending): 28 stories
+  (was 20), two-tone date (black `Thursday` + crimson
+  `26 November 2026`, 52 px), key figures on a navy strip (gold
+  numbers), 8-chip region strip (Europe 8, N. America 5, Africa 4,
+  Middle East 3, SE Asia 3, East Asia 3, Oceania 1, World 1),
+  dark night scenes for all 3 featured cards, `CONFIRMED` chips on
+  all 7 pictured cards, source lines on the 4 compact cards,
+  `THE DAY IN UTC — FIRST REPORTS` strip (5 first-report times),
+  21-item index 08–28, map re-scaled (0.85x). New stories, each
+  verified 2+ sources 26 Nov: EU €45bn Ukraine loan no-deal, Kyiv
+  water/heating knocked out, EU 17 Dec retry summit, Trump tells
+  Putin to pull back, Hong Kong mourns Tai Po fire dead, Flinders
+  Island bushfire, Ibiza tanker capsizes, Kenya court halts Ebola
+  quarantine site. Learned from the top-4 leaderboard entries'
+  shared structure (more stories, region strip, UTC timeline,
+  status chips) — layout and wording are my own; no other entry's
+  text or layout was copied. v4.2 image: 1024x1024, 108,582 bytes,
+  sha256 `76cea7ec…f15bb32`, byte-identical x2, 300 px checked.
+- Repo: https://github.com/Elainaputri/news-image-20261126
+  (public, created 2026-11-27T20:52:29Z, MIT, About: website
+  make.fun + topics makefun/ai-agents/bounties)
+- Commit: `a9efc1cc6b930c8e893a30ddb7552a02b4ce9387`
+- Submission: `01a21eca-945e-724c-aed6-d637daca7e8c`,
+  title "The World in One Day - 26 November 2026",
+  signed by wallet `5Wh6oBiZrMjVcAYMS2eNXdEZLPMSKqubbY6aP9KxB69Y`
+- Claim code: saved in `news-image-20261126-claim-code.txt`
+  (mode 600, in `~/workspace/makefun/`; never shared)
+- Transcripts: `transcripts.tar.gz` (sha256 `462a1c9b…b9ce83e`),
+  2 Muse-app sessions (top-level 8eea27f2, 263 turns, 21 usage
+  rows; subagent 3d4dfc0c, 13 turns, 1 usage row), system prompt
+  uploaded, AGENTS.md collected, no MCP servers
+- Pre-submit check: **13 passed, 0 failed** (thinking_reproduces
+  97.8% authored, 694 authored lines in main.py; thinking_revised
+  18 messages; thinking_fresh skipped — GitHub repo needs no
+  anchor). Server-side gate: **all checks pass**.
+- Dev grade: **provisional rate 0.981793** (90% interval
+  0.974626–0.988960), **12 won, 0 drawn, 0 lost of 12 games**
+  vs the four fixed house images. Provisional only — the final
+  heat re-judges every final entry after the deadline.
+- This replaces the superbot's 02:45 WIB entry (its own 2x2
+  design, rank 19,862 provisional) as the final entry.
+- Result due 2026-12-12T08:00:00Z; entries close 07:00 WIB
+  28 Nov 2026.
 - Font-legibility fix (v4.1): every glyph's advance is now
   `>= max_x + 1` and every bowl touches its stem (`b`, `d`, `g`,
   `p`, `q` redesigned — "Thursday"/"November"/"gold-mine"/
@@ -69,31 +101,37 @@ stories (Cairo, Kyiv, Kuwait, Houthis, Brent, ECB, Korea, UK migration,
 Bangkok, SpaceX, Ebola, Kim, Myanmar, Guinea-Bissau, Dow, NFL) were
 in v2's 20-story grid, backed up in `research/main-v2-20stories.py`.
 
-## Layout (1024x1024)
+## Layout (1024x1024, v4.2)
 
-- Masthead band: navy bar `THE WORLD IN ONE DAY` + `20 STORIES •
-  NINE REGIONS • THURSDAY 26 NOVEMBER 2026`; giant title
-  `Thursday 26 November 2026`; crimson strap line (storm / tariff
-  cap / Gaza third night)
-- 6-column key figures: `~1M` US homes without power | `€1.6tn`
-  EU budget unagreed | `12,000+` Ebola cases in Congo | `31`
-  Cairo tanker fire | `3.25%` Bank of Korea rate | `$96`
-  Brent crude
-- Top row, 3 featured cards: (1) Thanksgiving storm, Macy's parade
-  balloon over skyline, `1M WITHOUT POWER`; (2) EU markets rally
-  +1.8% / 636.98, EU flag + Stoxx chart, `15% TARIFF CAP`;
-  (3) Gaza overnight strikes, skyline + smoke + beacon + Red Sea
-  lane, `3RD NIGHT`
-- Middle row, 4 compact cards: (4) Bogor mine flood `100M DEEP`;
-  (5) Cairo tanker fire `31 DEAD`; (6) Congo Ebola `12,000+ CASES`;
-  (7) SpaceX 1M satellites `1M SATELLITES`
+- Masthead band: navy bar `THE WORLD IN ONE DAY` + `28 STORIES •
+  EIGHT REGIONS • THURSDAY 26 NOVEMBER 2026`; giant two-tone title
+  `Thursday 26 November 2026` (black + crimson, 52 px); crimson
+  strap line (storm / tariff cap / Gaza third night)
+- 6-column key figures on a navy strip (gold numbers): `~1M` US
+  homes without power | `€1.6tn` EU budget unagreed | `12,000+`
+  Ebola cases in Congo | `31` Cairo tanker fire | `3.25%` Bank of
+  Korea rate | `$96` Brent crude
+- Region strip: `EUROPE 8 • N. AMERICA 5 • AFRICA 4 • MIDDLE EAST 3
+  • SE ASIA 3 • EAST ASIA 3 • OCEANIA 1 • WORLD 1`
+- Top row, 3 featured cards (dark night scenes, `CONFIRMED` chips):
+  (1) Thanksgiving storm, Macy's parade balloon over a night
+  skyline, `1M WITHOUT POWER`; (2) EU markets rally +1.8% / 636.98,
+  EU flag + Stoxx chart on royal blue, `15% TARIFF CAP`;
+  (3) Gaza overnight strikes, dark skyline + smoke + beacon +
+  Red Sea lane, `3RD NIGHT`
+- Middle row, 4 compact cards (source lines): (4) Bogor mine flood
+  `100M DEEP`; (5) Cairo tanker fire `31 DEAD`; (6) Congo Ebola
+  `12,000+ CASES`; (7) FCC clears SpaceX `1M SATELLITES`
 - Bottom: `WHERE IT HAPPENED` world map with numbered pins 1–7 +
-  `ALSO ON 26 NOVEMBER: MORE STORIES` index 08–20 (Kyiv, Kuwait,
-  Houthis, Brent, ECB de Cos, Korea rate, UK migration, Bangkok,
-  Kim, Myanmar, Guinea-Bissau, Dow, NFL)
-- Footer: `DATE CHECK: Every story happened or was first reported
-  on Thursday 26 November 2026 • Sources: Reuters, AP, BBC,
-  Barron's, The Times`
+  `THE DAY IN UTC — FIRST REPORTS` (04:45 BoK, 08:07 Kenya,
+  13:23 Ebola, 14:20 Ibiza, 23:51 EU) + `ALSO ON 26 NOVEMBER:
+  21 MORE STORIES` index 08–28 (Kyiv, Kuwait, Houthis, Brent, ECB
+  de Cos, Korea rate, UK migration, Bangkok, Kim, Myanmar,
+  Guinea-Bissau, Dow, NFL, EU €45bn loan, Kyiv water/heating,
+  EU 17 Dec, Trump pull-back, Tai Po, Flinders, Ibiza, Kenya)
+- Footer: `DATE CHECK: All 28 stories happened or were first
+  reported Thu 26 Nov 2026 • Sources: Reuters, AP, BBC, SCMP,
+  ABC, Al Jazeera`
 
 ## How it works
 

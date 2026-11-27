@@ -2,7 +2,7 @@
 
 Bounty: https://make.fun/bounty/news-image-20261126
 $100, 50 places paid (1st $20). Entries close Sat 28 Nov 2026 00:00 UTC
-(07:00 WIB). Result due ~29 Nov 2026.
+(07:00 WIB). Result due 12 Dec 2026, 08:00 UTC (15:00 WIB).
 
 ## Method — you.com API + hype evaluation
 
@@ -15,6 +15,18 @@ $99.94; after 10 searches: $99.69 (about $0.25 total).
 Queries: top world news; markets/tariffs/ECB; Gaza/Ukraine; Thanksgiving
 storm; Asia/Hormuz/oil; science/tech/SpaceX/Ebola; UK migration/Korea/
 Bangkok; Kyiv/Houthi/Kim; Myanmar/Guinea-Bissau; NFL/Altria/Abrego.
+
+v4.2 (28 Nov ~04:30 WIB): 9 further queries (q11–q19) — Africa,
+Latin America, Europe, sport/culture/science, plus 4 targeted checks
+(Tai Po, Flinders Island, Ibiza tanker, Kenya court) and 1 empty
+(Mumbai 26/11 anniversary, 0 results) — saved in
+`research/you-q11-africa.json`, `you-q12.json`, `you-q13.json`,
+`research/you-q14.json`, `research/you-q15.json` …
+`research/you-q19.json`. Cost about $0.55 for the 9 extra searches.
+Stories 25–28 were checked after the leaderboard study suggested the
+gaps (Africa/Oceania/Europe); each was verified from 2+ independent
+reports in the new searches, with my own one-line wording — nothing
+was copied from any other entry's image or text.
 
 HYPE = how many distinct outlets covered the story across those 200
 results (plus the earlier browser-search roundups). Ranking observed:
@@ -218,6 +230,110 @@ Second source: Reuters roundups of 26 Nov (same toll, via earlier search).
   Bears-Lions, Eagles-Cowboys, Chiefs-Bills.
   https://www.nfl.com/news/thanksgiving-tripleheader-what-we-learned-from-bears-lions-eagles-cowboys-chiefs-bills
 
+## 8 more (v4.2, 28 Nov 2026)
+
+### 21. EU FAILS ON €45BN UKRAINE LOAN
+- Particle, 27 Nov 2026: EU budget summit ends early as leaders fail to
+  bridge the rift (budget + Ukraine loan).
+  https://particle.news/story/eu-budget-summit-ends-early-as-leaders-fail-to-bridge-rift
+- GSM Global News, 27 Nov 2026: no agreement on the 2028–2034 budget or
+  the 45-billion-euro Ukraine loan; talks move to December 17.
+  https://gsmglobalnews.com/article/d20261126-eusummitnodeal1.html
+- Al Jazeera, 26 Nov 2026: EU leaders struggle to agree on the long-term
+  budget and the $49bn Ukraine loan.
+  https://www.aljazeera.com/economy/2026/11/26/eu-leaders-struggle-to-agree-on-long-term-budget-more-money-for-ukraine
+- Note: the loan is €45bn (about $49bn); the image says €45bn.
+
+### 22. KYIV STRIKES HIT WATER AND HEATING
+- LB.ua, 26 Nov 2026: overnight Russian strikes hit water supply,
+  heating networks, shopping centres and homes.
+  https://en.lb.ua/news/2026/11/26/51574_overnight_russian_strikes_hit.html
+- Archyde, 27 Nov 2026: Russian forces strike water, heating and homes
+  across Ukraine overnight, PM reports.
+  https://www.archyde.com/russian-forces-strike-water-heating-homes-across-ukraine-overnight-pm-reports/
+- Note: same overnight strike wave as story 06 (mall); this item is
+  the distinct infrastructure effect (water/heating networks).
+
+### 23. EU SETS 17 DEC SUMMIT TO RETRY DEAL
+- Piq Markets, 26 Nov 2026: Merz says EU leaders seek a budget deal at
+  the December 17 summit.
+  https://piqmarkets.com/story/merz-says-eu-leaders-seek-budget-deal-at-december-17-summit
+- GSM Global News, 27 Nov 2026: talks move to December 17.
+  https://gsmglobalnews.com/article/d20261126-eusummitnodeal1.html
+
+### 24. TRUMP TELLS PUTIN TO PULL BACK
+- The Guardian (live blog), 26 Nov 2026: Trump says he wants Putin to
+  "pull back all military aggression" in Europe.
+  https://www.theguardian.com/world/live/2026/nov/26/eu-budget-summit-ukraine-russia-spain-serbia-elections-latest-news-updates
+- Al Jazeera, 27 Nov 2026: Zelenskyy warns of a major Russian attack as
+  Trump urges Putin to "pull back" (reporting the same 26 Nov statement).
+  https://www.aljazeera.com/news/2026/11/27/zelenskyy-warns-of-major-russian-attack-as-trump-urges-putin-to-pull-back
+
+### 25. HONG KONG MOURNS TAI PO FIRE DEAD
+- Hong Kong Free Press, 26 Nov 2026: Hongkongers mourn Tai Po fire
+  victims on the first anniversary; 168 killed a year ago.
+  https://hongkongfp.com/2026/11/26/hongkongers-mourn-tai-po-fire-victims-on-first-anniversary-as-some-lament-lack-of-official-memorial/
+- South China Morning Post, 26 Nov 2026: Tai Po fire — remembering the
+  victims (168 killed in the blaze one year ago).
+  https://www.scmp.com/news/hong-kong/society/article/3375926/tai-po-fire-remembering-victims
+- ABC News, 26 Nov 2026: Hong Kong marks the deadly fire anniversary
+  with flowers and prayers following a government warning.
+  https://abcnews.com/International/wireStory/hong-kong-marks-deadly-fire-anniversary-flowers-prayers-138463173
+- NBC News, 26 Nov 2026: how Hong Kong is marking the anniversary of
+  its deadly fire amid police warnings.
+  https://www.nbcnews.com/world/asia/hong-kong-marking-anniversary-deadly-fire-police-warnings-rcna611415
+- Note: the fire itself was a year ago (26 Nov 2025); the 26 Nov 2026
+  event is the first-anniversary remembrance.
+
+### 26. FLINDERS ISLAND BUSHFIRE RAZES HOMES
+- ABC News (Australia), 26 Nov 2026: Flinders Island bushfire destroys
+  or damages six homes, burns 10% of the island.
+  https://www.abc.net.au/news/2026-11-26/flinders-island-bushfire-thursday-making-significant-run/107425982
+- Nine News, 26 Nov 2026: Flinders Island bushfire — emergency updates,
+  homes destroyed.
+  https://www.nine.com.au/australia-news/tas/tasmania-flinders-island-fires-warnings-in-place-20261126-p61hge.html
+- 7NEWS, 26 Nov 2026: north of Tasmania's Flinders Island cut off as a
+  14,000 ha blaze destroys homes.
+  https://7news.com.au/news/north-of-tasmanias-flinders-island-cut-off-as-14000ha-blaze-destroys-homes-c-23215482
+
+### 27. IBIZA TANKER CAPSIZES; ONE CREW DIES
+- Reuters via Yahoo Singapore, 26 Nov 2026: crew member dies after a
+  diesel tanker capsizes off Ibiza; 17 rescued, ~7,000 tonnes of
+  diesel aboard, no pollution so far.
+  https://sg.news.yahoo.com/crew-member-dies-diesel-tanker-074147894.html
+- DW, 26 Nov 2026: crew member dies after a diesel tanker sinks off
+  Ibiza coast, triggering pollution concerns.
+  https://www.dw.com/en/crew-member-dies-after-diesel-tanker-sinks-off-ibiza-coast/a-80059054
+- Euronews, 26 Nov 2026: aerial footage shows a diesel tanker sinking
+  off Ibiza (7,000 tonnes of diesel).
+  https://www.euronews.com/video/2026/11/26/aerial-footage-shows-diesel-tanker-sinking-off-ibiza
+- QZ, 26 Nov 2026: diesel tanker capsizes off Ibiza, one crew member
+  killed; all 17 crew rescued, seven hospitalised.
+  https://qz.com/diesel-tanker-capsizes-ibiza-one-killed-med-emre-112626
+
+### 28. KENYA COURT HALTS EBOLA QUARANTINE SITE
+- Al Jazeera, 26 Nov 2026: Kenya's government violated the constitution
+  with the Ebola quarantine site, court says; High Court orders a halt
+  to further works until details of the US deal are disclosed.
+  https://www.aljazeera.com/news/2026/11/26/kenya-govt-violated-constitution-with-ebola-quarantine-site-court-says
+- Reuters via The Straits Times, 26 Nov 2026: a Kenyan court ruled the
+  government breached parts of the constitution in allowing the
+  construction of a US-backed Ebola quarantine facility.
+  https://www.straitstimes.com/world/kenya-breached-constitution-in-building-us-backed-ebola-quarantine-site-court-says
+- Arab News, 26 Nov 2026: a Kenyan court has ruled the government
+  violated the constitution in constructing a US-backed Ebola
+  quarantine site at a military air base.
+  https://www.arabnews.com/world/kenya-breached-constitution-in-building-us-backed-ebola-quarantine-site-court-says-3014099
+
+## UTC timeline note (v4.2)
+The image's "THE DAY IN UTC — FIRST REPORTS" strip lists the times
+the five stories were first reported in the search feeds (you.com
+page_age of the earliest indexed report): 04:45 BoK rate (Bloomberg),
+08:07 Kenya court (Reuters/Straits Times), 13:23 Ebola 12,000 (AP),
+14:20 Ibiza tanker (Reuters/Yahoo), 23:51 EU summit no deal
+(EUobserver). These are first-report times, not event times; the
+image labels them FIRST REPORTS.
+
 ## Checked and EXCLUDED (date discipline)
 - Shenzhou-24 / first Pakistani astronaut to Tiangong: launched Wed
   25 Nov 2026 (08:18 Beijing time), docked the same day. NOT a 26 Nov
@@ -229,6 +345,9 @@ Second source: Reuters roundups of 26 Nov (same toll, via earlier search).
 - CV90 combat-vehicle deal (430 vehicles, 5 European nations) and the
   Copernicus >2C record: appeared in a single 26 Nov briefing each, no
   second outlet confirmed via you.com — excluded.
+- Mumbai 26/11 anniversary (18 years since the 2008 attacks): the
+  targeted 26 Nov search (q19) returned 0 results — no verifiable
+  report in my sources, so excluded rather than asserted.
 
 ## v3 rebuild (28 Nov 2026 ~01:30 WIB)
 Design changed from the 20-story grid to a 4-story broadsheet (top 4
