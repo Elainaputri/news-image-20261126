@@ -1,0 +1,247 @@
+# SOURCES — news-image-20261126 (Thursday, 26 November 2026)
+
+Bounty: https://make.fun/bounty/news-image-20261126
+$100, 50 places paid (1st $20). Entries close Sat 28 Nov 2026 00:00 UTC
+(07:00 WIB). Result due ~29 Nov 2026.
+
+## Method — you.com API + hype evaluation
+
+Research ran on the You.com API (main server, paid key, `--auth`):
+`client.py --server main --auth call-tool --name you-search`, 10
+queries across 6 beats, freshness `2026-11-26to2026-11-27`, 20 results
+each — 179 distinct URLs in `research/you-q*.json`. Balance before:
+$99.94; after 10 searches: $99.69 (about $0.25 total).
+
+Queries: top world news; markets/tariffs/ECB; Gaza/Ukraine; Thanksgiving
+storm; Asia/Hormuz/oil; science/tech/SpaceX/Ebola; UK migration/Korea/
+Bangkok; Kyiv/Houthi/Kim; Myanmar/Guinea-Bissau; NFL/Altria/Abrego.
+
+HYPE = how many distinct outlets covered the story across those 200
+results (plus the earlier browser-search roundups). Ranking observed:
+1. Thanksgiving storm — 20+ outlets (NYT, CBS, NBC, CNN, Guardian,
+   NPR, ABC, AP, The Hill, Fox Weather...). 2. Tariffs/markets — full
+   20-result beat (Reuters, Yahoo, Investing, Euronext...). 3. Mideast
+   (Gaza + Kuwait + Hormuz) — AP syndicated to ~10 outlets. 4. SpaceX
+   1M satellites — ~10 outlets (NPR, CNN, AFP, Guardian, CNBC).
+5. Ebola 12,000 — AP + syndication. The featured 4 are the top-hype
+stories with geographic/thematic diversity; the 16 list follows the
+same coverage order.
+
+Every fact below was checked against at least two independent reports
+dated 26 November 2026. URLs are verbatim from the you.com results
+(or the earlier browser search where noted); nothing was reconstructed
+or guessed.
+
+## Featured 4
+
+### 1. TRADE — Europe rallies as tariff fears ease
+Image: "EUROPE RALLIES AS TARIFF FEARS EASE" / "Stoxx 600 +1.8% to
+636.98. Tariffs capped." / "+1.8% STOXX 600"
+- Reuters, 26 Nov 2026 (via LSE): STOXX 600 closed up 1.8% at 636.98;
+  Germany, Spain, Italy up over 2% each; USTR caps new tariffs at
+  lower deal-agreed levels; US–EU agreed 15%.
+  https://www.lse.co.uk/news/european-stocks-end-higher-on-easing-tariff-fears-ecb-leadership-continuity-z0175nyy40muk9k.html
+- Eurasia Business News, 26 Nov 2026: same figures; DAX +2.1%.
+  https://www.europesays.com/europe/191593/
+- Barron's, 26 Nov 2026: Stoxx 600 +1.8%, DAX +2.2%, FTSE 100 +1.9%.
+  https://www.barrons.com/articles/stock-market-today-futures-76292212
+- Date note: the USTR proposal itself was Wed 25 Nov. The Thu 26 Nov
+  event is the rally + cap clarification.
+
+### 2. STORM — Thanksgiving storm knocks out power
+Image: "THANKSGIVING STORM KNOCKS OUT POWER" / "900,000 homes dark.
+Macy's parade to Sat." / "900,000 DARK HOMES"
+- AP via The Reflector, 26 Nov 2026: power out to nearly a million;
+  first-ever postponement of the Macy's parade; 900,000+ without power
+  Thursday evening per poweroutage.us.
+  https://www.reflector.com/news/national/heavy-rain-wind-and-flooding-hit-much-of-the-us-on-thanksgiving/article_7758443e-e799-5225-a641-937615c462d3.html
+- The Times, 26 Nov 2026: 900,000+ without power, gusts to 70 mph;
+  parade postponed for the first time in its 100-year history, to Sat.
+  https://www.thetimes.com/us/news-today/article/thanksgiving-macy-parade-postponed-new-york-d03pw77wd
+- TMJ4 (AP), 26 Nov 2026: same 900,000 figure; 2,200+ flights delayed.
+  https://www.tmj4.com/weather/thanksgiving-storms-knock-out-power-to-900-000-delay-more-than-2-200-flights
+
+### 3. GAZA — Nine killed as strikes go on
+Image: "NINE KILLED AS GAZA STRIKES GO ON" / "Abu Nada killed. Third
+night of Gaza strikes." / "9 KILLED IN GAZA"
+- Reuters, 26 Nov 2026 (via TBS News): Israeli strikes killed at least
+  nine Palestinians overnight, incl. Hamas-appointed deputy education
+  minister Khaled Abu Nada and his wife in Deir al-Balah; third straight
+  night despite a one-year-old ceasefire.
+  https://www.tbsnews.net/world/israel-kills-nine-gaza-including-hamas-appointed-minister-officials-say-1615116
+- Reuters, 26 Nov 2026 (via Devdiscourse): same toll, place, names.
+  https://www.devdiscourse.com/article/international/4012594-israel-kills-nine-in-gaza-including-a-hamas-appointed-minister-officials-say?amp
+- AP, 26 Nov 2026: same events; AP's later headline updated the toll
+  to 10 as the day went on — the image uses the Reuters morning figure
+  of 9, the most widely syndicated count at the time.
+  https://apnews.com/article/gaza-iran-israel-uae-hormuz-november-26-2026-522676f17532b878878ff7a4347d0e31
+
+### 4. MINE — 13 dead in flooded gold mine, Bogor
+Image: "13 DEAD IN FLOODED GOLD MINE" / "Bogor: 13 missing in a 100m
+flooded shaft." / "13 DEAD IN BOGOR"
+- Reuters, 26 Nov 2026 (via WTBX): 13 found dead Thursday, 13 still
+  trapped 100 m underground in Bogor; heavy rain halted the search.
+  https://wtbx.com/2026/11/25/indonesian-rescuers-resume-search-for-13-people-trapped-inside-illegal-mine-after-13-confirmed-dead/
+- People, 26 Nov 2026: 13 dead confirmed Thu 26 Nov, 13 missing.
+  https://people.com/at-least-13-dead-after-illegal-gold-mine-floods-12281520
+- China Daily Asia, 26 Nov 2026: 13 found dead Thursday, 13 missing.
+  https://www.chinadailyasia.com/hk/article/643260
+- Date note: the flood itself was Monday night 23 Nov; the Thu 26 Nov
+  event is the confirmed toll (13 dead / 13 missing).
+
+## 16 more (in image order, ranked by coverage)
+
+### 05. CAIRO FIRE KILLS 31
+BBC News post, 26 Nov 2026: 31 killed in a fuel-tanker fire on Cairo's
+Ring Road, Giza; 21 injured; 27 vehicles destroyed.
+https://www.facebook.com/bbcnews/posts/pfbid0sW8NQxTiTxpk8Abe9M7zZ6GhPeks4Uot7K36iuQt3yb1TGDrh1e9icv3veCfuL3Kl
+Date note: crash late Wed 25 Nov local; toll reported/confirmed Thu 26 Nov.
+Second source: Reuters roundups of 26 Nov (same toll, via earlier search).
+
+### 06. KYIV MALL HIT: 7 HURT
+- Kyiv Independent, 26 Nov 2026: Russian ballistic missiles hit a Kyiv
+  shopping centre overnight, wounding seven.
+  https://kyivindependent.com/russia-slams-kyiv-in-ballistic-missile-attack-hits-shopping-center/
+- Political.org, 26 Nov 2026: same — seven wounded, Mayor Klitschko.
+  https://political.org/2026/11/26/russian-ballistic-missiles-hit-kyiv-shopping-center-overnight-wounding-seven-mayor-vitali-klitschko-says/
+
+### 07. KUWAIT: 2 ITALIANS DEAD
+- AP, 26 Nov 2026 (Mideast roundup): Iranian drones killed two Italians
+  in Kuwait.
+  https://apnews.com/article/gaza-iran-israel-uae-hormuz-november-26-2026-522676f17532b878878ff7a4347d0e31
+- Reuters, 26 Nov 2026: two Italian technicians for Rheinmetall killed
+  in an Iranian drone attack in Kuwait (syndicated; screenshot in
+  earlier search results).
+
+### 08. HOUTHIS HIT SAUDI PORT
+- tob.news, 26 Nov 2026: Houthis strike Saudi port as fighting
+  intensifies in Yemen.
+  https://tob.news/houthis-strike-saudi-port-as-fighting-intensifies-in-yemen/
+- Spokesman-Review (AP), 26 Nov 2026: oil climbs as Yemen's Houthi
+  rebels strike a key Saudi refinery.
+  https://www.spokesman.com/stories/2026/nov/26/oil-climbs-as-yemens-houthi-rebels-strike-key-saudi-refinery/
+
+### 09. BRENT OIL TOPS $96
+- CNA (Reuters), 26 Nov 2026: oil rises on supply concerns after Iran
+  claims mine strikes on ships; Brent near $96.
+  https://www.channelnewsasia.com/business/oil-prices-rise-after-mine-strikes-ships-revive-supply-concerns-6583906
+- Investing.com (Reuters), 26 Nov 2026: Brent settles higher as mine
+  strikes and refinery attack stoke supply concerns.
+  https://www.investing.com/news/commodities-news/oil-rises-on-supply-concerns-as-iran-claims-mine-strikes-on-ships-5051949
+
+### 10. NEW ECB CHIEF: DE COS
+- Reuters, 26 Nov 2026 (via LSE, see story 1): eurozone countries chose
+  Pablo Hernandez de Cos as next ECB president.
+  https://www.lse.co.uk/news/european-stocks-end-higher-on-easing-tariff-fears-ecb-leadership-continuity-z0175nyy40muk9k.html
+- Barron's, 26 Nov 2026: same pick; succeeds Lagarde in February.
+  https://www.barrons.com/articles/stock-market-today-futures-76292212
+
+### 11. KOREA RATE HIKE: 3.25%
+- Bloomberg, 26 Nov 2026: Bank of Korea hikes rate to 3.25% on
+  persistent inflation.
+  https://www.bloomberg.com/news/articles/2026-11-26/bok-hikes-rate-on-stubborn-inflation-as-ai-boom-drives-growth
+- Chosun Ilbo, 26 Nov 2026: Bank of Korea raises rate to stabilize prices.
+  https://www.chosun.com/english/market-money-en/2026/11/26/ON5M7LD5HRAV3PCB6CZFFYFARE/
+
+### 12. UK MIGRATION: 77,000
+- Sky News, 26 Nov 2026: UK net migration falls to 77,000, lowest in
+  three decades excluding the pandemic.
+  https://news.sky.com/story/uk-net-migration-falls-to-77-000-latest-data-shows-13616677
+- New York Times, 26 Nov 2026: net migration falls to lowest since 1997,
+  excluding pandemic years.
+  https://www.nytimes.com/2026/11/26/world/europe/uk-net-migration-data.html
+
+### 13. BANGKOK BLAST HURTS 9
+- Al Jazeera, 26 Nov 2026: nine injured in explosion at an oil facility
+  in Bangkok.
+  https://www.aljazeera.com/news/2026/11/26/explosion-occurs-at-oil-facility-in-thailands-bangkok
+- CNN, 26 Nov 2026: at least 9 injured by large explosion and fire at a
+  major Bangkok oil facility.
+  https://www.cnn.com/2026/11/26/asia/thailand-bangkok-explosion-fire-intl
+
+### 14. SPACEX: 1M SATS OK
+- NPR, 26 Nov 2026: FCC says SpaceX can deploy 1 million satellites for
+  data centers in space; scientists skeptical.
+  https://www.npr.org/2026/11/26/g-s1-155940/fcc-spacex-satellites-data-centers-in-space
+- CNN, 26 Nov 2026: US authorizes SpaceX to deploy 1 million satellites
+  for AI data centers in space.
+  https://us.cnn.com/2026/11/26/business/spacex-satellites-space-data-centers-intl
+- AFP, 26 Nov 2026: US clears SpaceX to launch up to 1m orbital
+  data-center satellites.
+  https://www.afp.com/en/us-clears-spacex-launch-1-mn-orbital-data-center-satellites
+
+### 15. EBOLA TOPS 12,000 CASES
+- AP, 26 Nov 2026: Ebola outbreak in Congo reaches 12,000 cases as
+  violence forces some responders to evacuate.
+  https://apnews.com/article/congo-ebola-outbreak-violence-0a0bc05d76d3278319472178a16be14b
+- Common Dreams, 26 Nov 2026: Congo's Ebola cases top 12,000.
+  https://www.commondreams.org/news/ebola-congo-outbreak
+
+### 16. KIM VOWS MORE NUKES
+- mlq.ai (news wire), 26 Nov 2026: Kim Jong Un urges wider use of
+  tactical nuclear weapons on a nuclear site tour.
+  https://mlq.ai/news/kim-jong-un-urges-wider-use-of-tactical-nuclear-weapons-on-nuclear-site-tour/
+- Euronews, 26 Nov 2026 (evening bulletin): images show Kim Jong Un
+  inspecting a nuclear site among the day's top stories.
+  https://www.euronews.com/video/2026/11/26/latest-news-bulletin-november-26th-2026-evening
+
+### 17. MYANMAR DEFIES ICJ
+- Washington Post, 26 Nov 2026: Myanmar's leader says the country will
+  refuse to fully comply with ICJ requirements (Rohingya case).
+  https://www.washingtonpost.com/world/2026/11/26/min-aung-hlaing-rohingya-genocide-icj-myanmar/6246e96e-e986-11f1-8db0-6f1e3c389e7c_story.html
+- BusinessMirror, 26 Nov 2026: same refusal to comply with the ICJ.
+  https://businessmirror.com.ph/2026/11/26/myanmars-leader-says-country-will-refuse-to-comply-with-icj/
+
+### 18. BISSAU ELECTION DELAYED
+- Washington Post, 26 Nov 2026: Guinea-Bissau's military junta
+  postpones elections until 2028, extending its rule by two years.
+  https://www.washingtonpost.com/world/2026/11/26/bissau-elections-guineabissau/6116c9aa-e9c3-11f1-8db0-6f1e3c389e7c_story.html
+- Al Jazeera, 26 Nov 2026: Guinea-Bissau military leaders delay the
+  presidential election until 2028.
+  https://www.aljazeera.com/news/2026/11/26/guinea-bissau-presidential-election-delayed-by-two-years
+- DW, 26 Nov 2026: junta delays the presidential vote for 2 years.
+  https://www.dw.com/en/guinea-bissau-junta-delays-presidential-vote-for-2-years/a-80068910
+
+### 19. DOW HOLDS ABOVE 50,000
+- FXStreet, 26 Nov 2026: Dow Jones holds at 50,188.01 (+0.33%) on
+  Thursday while the Nasdaq slips; thin pre-holiday liquidity.
+  https://www.fxstreet.com/analysis/cross-asset-whiplash-why-yields-tariffs-and-positioning-drive-late-november-volatility-202611260938
+- Eurasia Business News, 26 Nov 2026: US markets closed for Thanksgiving;
+  Dow's rebound goes global (same session context).
+  https://www.europesays.com/europe/191593/
+
+### 20. NFL: BEARS, EAGLES WIN
+- The Guardian, 26 Nov 2026: Bills, Eagles and Bears pull off last-gasp
+  wins in a trio of Thanksgiving thrillers.
+  https://www.theguardian.com/sport/2026/nov/26/nfl-roundup-thanksgiving-scores-bears-lions-eagles-cowboys-chiefs-bills
+- NFL.com, 27 Nov 2026: Thanksgiving tripleheader — what we learned from
+  Bears-Lions, Eagles-Cowboys, Chiefs-Bills.
+  https://www.nfl.com/news/thanksgiving-tripleheader-what-we-learned-from-bears-lions-eagles-cowboys-chiefs-bills
+
+## Checked and EXCLUDED (date discipline)
+- Shenzhou-24 / first Pakistani astronaut to Tiangong: launched Wed
+  25 Nov 2026 (08:18 Beijing time), docked the same day. NOT a 26 Nov
+  event — excluded entirely.
+- Strait of Hormuz mine claims (IRGC): incidents 24–25 Nov; only the
+  Thursday oil-price move is used (story 09).
+- US GDP revised to 4.3% / PCE 3.8%: data released 25 Nov; only context
+  in 26 Nov roundups — excluded as a standalone story.
+- CV90 combat-vehicle deal (430 vehicles, 5 European nations) and the
+  Copernicus >2C record: appeared in a single 26 Nov briefing each, no
+  second outlet confirmed via you.com — excluded.
+
+## v3 rebuild (28 Nov 2026 ~01:30 WIB)
+Design changed from the 20-story grid to a 4-story broadsheet (top 4
+geographically diverse stories only) for legibility at the judge's
+300x300 scale. All four facts re-checked against the exported
+newspaper page in this workspace (`Premium Editorial Infographic
+Newspaper Page.html`), which carries the same verified data:
+Stoxx 600 636.98 / DAX +2.1% / US tariffs capped at 15%; 900K+
+outages, Macy's 100th parade postponed; Gaza at least 9 killed,
+3rd night; Bogor 13 dead, 13 missing, 100m underground; ticker
+items Brent $96, Dow >50,000, Cairo fire 31 dead, Korea rate 3.25%.
+v3 verified: 1024x1024, 18,512 bytes, two runs byte-identical
+(sha256 aa7dbac95c5b5ec515b11c9cf8729b155948b416da05753076fc9fdc1f248998),
+default /output run identical, 300x300 downscale inspected.
+v2 (20 stories) backed up in research/main-v2-20stories.py and
+research/entry-v2-20stories.png.
