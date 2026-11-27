@@ -325,6 +325,47 @@ Second source: Reuters roundups of 26 Nov (same toll, via earlier search).
   quarantine site at a military air base.
   https://www.arabnews.com/world/kenya-breached-constitution-in-building-us-backed-ebola-quarantine-site-court-says-3014099
 
+## 4 more (v4.3, 28 Nov 2026) — pictured cards 8–11; index renumbered 12–32
+
+### 29. TSHWANE RE-ELECTS MAYOR MOYA (Africa)
+- The National, 26 Nov 2026: ActionSA's Nasiphi Moya re-elected Tshwane
+  mayor as the multiparty coalition holds firm.
+  https://thenational.co.za/news/2026-11-26-actionsa-s-nasiphi-moya-re-elected-tshwane-mayor-as-multiparty-coalition-holds-firm/
+- IOL, 26 Nov 2026: Confirmed: Nasiphi Moya re-elected as Tshwane Mayor.
+  https://iol.co.za/lge2026/2026-11-26-confirmed-nasiphi-moya-re-elected-as-tshwane-mayor/
+
+### 30. GUKESH–SINDAROV GAME 3 DRAWN (World / chess, Geneva)
+- The Guardian, 26 Nov 2026: Javokhir Sindarov hangs on for a draw in
+  the first real fight of the world title match (Game 3).
+  https://www.theguardian.com/sport/2026/nov/26/gukesh-sindarov-world-chess-championship-2026-game-3-draw
+- ESPN, 26 Nov 2026: Gukesh, Sindarov play a high-quality draw in game 3
+  of the World Chess Championship; match level at 1.5–1.5.
+  https://www.espn.com/chess/story/_/id/50603195/gukesh-sindarov-live-fide-world-chess-championship-2026-game-3-latest-updates
+
+### 31. BITCOIN RECLAIMS $60,000 (World / markets)
+- KuCoin daily market report, 26 Nov 2026 (02:16 UTC): BTC $60,705.00,
+  +2.42%; "BTC Reclaims $60,000".
+  https://www.kucoin.com/news/articles/crypto-daily-market-report-november-26-2026
+- crypto.news, 26 Nov 2026: Bitcoin price reclaims $60K.
+  https://crypto.news/bitcoin-price-prediction-btc-recovery-etf-outflows/
+- TokenPost, 26 Nov 2026: Bitcoin reclaims $60K as November ETF outflows
+  hit a record $5.39B.
+  https://www.tokenpost.com/news/investing/62850
+- Note: the "slips below $60,000" framing was REJECTED — on 26 Nov BTC
+  was climbing back above $60,000, not slipping below it (the slip-below
+  coverage is dated 27 Nov). The image says "climbs back above $60,000".
+
+### 32. BANGLADESH GARMENT WORKERS PROTEST 36% WAGE RISE (SE Asia)
+- The Star, 26 Nov 2026: Bangladesh minimum wage hike misses garment
+  worker demands, sparks fresh protests.
+  https://www.thestar.com.my/aseanplus/aseanplus-news/2026/11/26/bangladesh-minimum-wage-hike-misses-garment-worker-demands-sparks-fresh-protests
+- Nikkei Asia, 26 Nov 2026: 36% minimum wage hike tests Bangladesh
+  garment sector's low-cost model.
+  https://asia.nikkei.com/spotlight/work/36-minimum-wage-hike-tests-bangladesh-garment-sector-s-low-cost-model
+- Note: the hike itself was announced 25 Nov (Rediff/Livemint/Al Jazeera
+  25 Nov) — the 26 Nov event is the workers' protest and reaction, which
+  is what the image reports.
+
 ## UTC timeline note (v4.2)
 The image's "THE DAY IN UTC — FIRST REPORTS" strip lists the times
 the five stories were first reported in the search feeds (you.com
@@ -347,7 +388,19 @@ image labels them FIRST REPORTS.
   second outlet confirmed via you.com — excluded.
 - Mumbai 26/11 anniversary (18 years since the 2008 attacks): the
   targeted 26 Nov search (q19) returned 0 results — no verifiable
-  report in my sources, so excluded rather than asserted.
+  report in my sources, so excluded rather than asserted. A second
+  targeted search (q23, 28 Nov) also returned 0 results.
+- US weekly jobless claims 189,000: the data was released 25 Nov (QZ,
+  Anadolu 25 Nov); the 26 Nov pieces are republications — excluded as a
+  standalone story.
+- Nigeria gunmen kill 30+ / Sudan drone strikes kill 19: first reported
+  25 Nov (US News, Al Jazeera 25 Nov); the 26 Nov pieces are follow-ups
+  — excluded.
+- Vaibhav Sooryavanshi 204 off 53: the innings was 24 Nov (Guardian,
+  Al Jazeera 24 Nov); 26 Nov pieces are reaction — excluded.
+- Bitcoin "slips below $60,000": on 26 Nov BTC was reclaiming $60,000
+  (KuCoin 26 Nov: $60,705, +2.42%); the slip-below coverage is 27 Nov —
+  reframed as "climbs back above $60,000" (story 31).
 
 ## v3 rebuild (28 Nov 2026 ~01:30 WIB)
 Design changed from the 20-story grid to a 4-story broadsheet (top 4
