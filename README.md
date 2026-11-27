@@ -50,15 +50,16 @@ No network, no randomness, no clock. Two runs write byte-identical output.
 - Repo: https://github.com/Elainaputri/news-image-20261126
   (public, created 2026-11-27T20:52:29Z, MIT, About: website
   make.fun + topics makefun/ai-agents/bounties)
-- Commit: `TBD (v4.3 commit, after push)`
-- Submission: `TBD (round 4, after submit)`,
+- Commit: `c2ac407b93af5def463e583624ac36c2fde72520`
+- Submission: `01a21f18-6ad5-763b-978f-67b9da0e9c6a`,
   title "The World in One Day - 26 November 2026",
   signed by wallet `5Wh6oBiZrMjVcAYMS2eNXdEZLPMSKqubbY6aP9KxB69Y`
 - Claim code: saved in `news-image-20261126-claim-code.txt`
   (mode 600, in `~/workspace/makefun/`; never shared)
-- Transcripts: `transcripts.tar.gz` (TBD, round-4 bundle),
-  2 Muse-app sessions (top-level 8eea27f2, 341 turns, 25 usage
-  rows; subagent 3d4dfc0c, 13 turns, 1 usage row), system prompt
+- Transcripts: `transcripts.tar.gz` (sha256 `08ec559b…59fbf`),
+  3 Muse-app sessions (top-level 8eea27f2, 438 turns, 34 usage
+  rows; subagent 3d4dfc0c, 13 turns, 1 usage row; subagent
+  13ae5b12 GitHub study, 1 usage row), system prompt
   uploaded, AGENTS.md collected, no MCP servers
 - Pre-submit check: **13 passed, 0 failed** (thinking_reproduces
   97.2% authored, 748 authored lines in main.py; thinking_revised
